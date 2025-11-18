@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>News Sources</title>
+</head>
+<body>
+
+<h2>NewsAPI Sources</h2>
+
+<table border="1" cellspacing="0" cellpadding="6">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Language</th>
+        <th>Country</th>
+        <th>URL</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="source : ${sources}">
+        <td th:text="${source.name}">Name</td>
+        <td th:text="${source.description}">Description</td>
+        <td th:text="${source.category}">Category</td>
+        <td th:text="${source.language}">Lang</td>
+        <td th:text="${source.country}">Country</td>
+        <td><a th:href="${source.url}" target="_blank">Visit</a></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
